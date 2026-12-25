@@ -1,7 +1,13 @@
-import { useContext, useId } from "react";
+import {
+  type PropsWithChildren,
+  type ReactNode,
+  useContext,
+  useId,
+} from "react";
 import { Button } from "react-aria-components";
 import { RotateCcw } from "lucide-react";
 
+import { useLocalStorageState } from "../misc/useLocalStorageState";
 import { UndoRedoContext } from "../undoRedo";
 import { describe } from "./describe";
 import { SettingControl } from "./SettingControl";
@@ -43,6 +49,37 @@ const SettingRow = ({
   );
 };
 
+// Folds away under its title, and stays as it was left: the page is unmounted
+// while the keymap shows
+const Fold = ({
+  id,
+  title,
+  initially,
+  className,
+  children,
+}: PropsWithChildren<{
+  id: string;
+  title: ReactNode;
+  initially: "open" | "closed";
+  className: string;
+}>) => {
+  const [state, setState] = useLocalStorageState<"open" | "closed">(
+    `settingsFold.${id}`,
+    initially,
+  );
+
+  return (
+    <details
+      className={className}
+      open={state === "open"}
+      onToggle={(e) => setState(e.currentTarget.open ? "open" : "closed")}
+    >
+      <summary className="cursor-pointer">{title}</summary>
+      {children}
+    </details>
+  );
+};
+
 const GroupSection = ({
   group,
   onChange,
@@ -61,16 +98,26 @@ const GroupSection = ({
   const advanced = group.settings.filter((s) => s.advanced);
 
   return (
-    <section className="rounded-lg bg-base-100 px-5 py-3">
-      <h2 className="font-semibold">{group.name || group.key}</h2>
+    <Fold
+      id={group.key}
+      title={
+        <h2 className="inline font-semibold">{group.name || group.key}</h2>
+      }
+      initially="open"
+      className="rounded-lg bg-base-100 px-5 py-3"
+    >
       {rows(basic)}
       {advanced.length > 0 && (
-        <details className="border-t border-base-300 py-3">
-          <summary className="cursor-pointer">Advanced</summary>
+        <Fold
+          id={`${group.key}.advanced`}
+          title="Advanced"
+          initially="closed"
+          className="border-t border-base-300 py-3"
+        >
           {rows(advanced)}
-        </details>
+        </Fold>
       )}
-    </section>
+    </Fold>
   );
 };
 
