@@ -12,6 +12,8 @@ interface KeyProps {
   headerIcon?: LucideIcon;
   /** Full name for the header, used as its tooltip. */
   headerTitle?: string;
+  /** Tooltip of the whole key. */
+  title?: string;
   onClick?: () => void;
 }
 
@@ -23,6 +25,7 @@ export const Key = ({
   header,
   headerIcon: HeaderIcon,
   headerTitle,
+  title,
   onClick,
   children,
 }: PropsWithChildren<KeyProps>) => {
@@ -38,6 +41,7 @@ export const Key = ({
         height: `${pixelHeight}px`,
       }}
       onClick={onClick}
+      title={title}
     >
       <div
         title={headerTitle}

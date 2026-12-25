@@ -1,5 +1,3 @@
-import { AppHeader } from "./AppHeader";
-
 import { create_rpc_connection } from "@zmkfirmware/zmk-studio-ts-client";
 import { call_rpc } from "./rpc/logging";
 
@@ -19,16 +17,15 @@ import {
   connect as tauri_serial_connect,
   list_devices as serial_list_devices,
 } from "./tauri/serial";
-import Keyboard from "./keyboard/Keyboard";
 import { UndoRedoContext, useUndoRedo } from "./undoRedo";
 import { usePub, useSub } from "./usePubSub";
 import { LockState } from "@zmkfirmware/zmk-studio-ts-client/core";
 import { LockStateContext } from "./rpc/LockStateContext";
 import { UnlockModal } from "./UnlockModal";
 import { valueAfter } from "./misc/async";
-import { AppFooter } from "./AppFooter";
 import { AboutModal } from "./AboutModal";
 import { LicenseNoticeModal } from "./misc/LicenseNoticeModal";
+import { Workspace } from "./Workspace";
 
 declare global {
   interface Window {
@@ -214,7 +211,7 @@ function App() {
       }
     }
 
-    doSave();
+    return doSave();
   }, [conn]);
 
   const discard = useCallback(() => {
@@ -234,7 +231,7 @@ function App() {
       setConn({ conn: conn.conn });
     }
 
-    doDiscard();
+    return doDiscard();
   }, [conn]);
 
   const resetSettings = useCallback(() => {
@@ -295,24 +292,19 @@ function App() {
             open={showLicenseNotice}
             onClose={() => setShowLicenseNotice(false)}
           />
-          <div className="bg-base-100 text-base-content h-full max-h-[100vh] w-full max-w-[100vw] inline-grid grid-cols-[auto] grid-rows-[auto_1fr_auto] overflow-hidden">
-            <AppHeader
-              connectedDeviceLabel={connectedDeviceName}
-              canUndo={canUndo}
-              canRedo={canRedo}
-              onUndo={undo}
-              onRedo={redo}
-              onSave={save}
-              onDiscard={discard}
-              onDisconnect={disconnect}
-              onResetSettings={resetSettings}
-            />
-            <Keyboard />
-            <AppFooter
-              onShowAbout={() => setShowAbout(true)}
-              onShowLicenseNotice={() => setShowLicenseNotice(true)}
-            />
-          </div>
+          <Workspace
+            connectedDeviceLabel={connectedDeviceName}
+            canUndo={canUndo}
+            canRedo={canRedo}
+            onUndo={undo}
+            onRedo={redo}
+            onSave={save}
+            onDiscard={discard}
+            onDisconnect={disconnect}
+            onResetSettings={resetSettings}
+            onShowAbout={() => setShowAbout(true)}
+            onShowLicenseNotice={() => setShowLicenseNotice(true)}
+          />
         </UndoRedoContext.Provider>
       </LockStateContext.Provider>
     </ConnectionContext.Provider>

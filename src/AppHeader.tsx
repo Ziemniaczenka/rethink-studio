@@ -16,6 +16,8 @@ import { ChevronDown, Undo2, Redo2, Save, Trash2 } from "lucide-react";
 import { Tooltip } from "./misc/Tooltip";
 import { GenericModal } from "./GenericModal";
 
+export type Page = "keymap" | "settings";
+
 export interface AppHeaderProps {
   connectedDeviceLabel?: string;
   onSave?: () => void | Promise<void>;
@@ -26,6 +28,10 @@ export interface AppHeaderProps {
   onDisconnect?: () => void | Promise<void>;
   canUndo?: boolean;
   canRedo?: boolean;
+  page?: Page;
+  // Set if the keyboard has settings: shows the choice of page
+  onPageChange?: (page: Page) => void;
+  settingsUnsaved?: boolean;
 }
 
 export const AppHeader = ({
@@ -38,6 +44,9 @@ export const AppHeader = ({
   onDiscard,
   onDisconnect,
   onResetSettings,
+  page,
+  onPageChange,
+  settingsUnsaved,
 }: AppHeaderProps) => {
   const [showSettingsReset, setShowSettingsReset] = useState(false);
 
@@ -55,20 +64,36 @@ export const AppHeader = ({
   }, [lockState, showSettingsReset]);
 
   const showSettingsRef = useModalRef(showSettingsReset);
-  const [unsaved, setUnsaved] = useConnectedDeviceData<boolean>(
+  const [keymapUnsaved, setKeymapUnsaved] = useConnectedDeviceData<boolean>(
     { keymap: { checkUnsavedChanges: true } },
     (r) => r.keymap?.checkUnsavedChanges
   );
 
   useSub("rpc_notification.keymap.unsavedChangesStatusChanged", (unsaved) =>
-    setUnsaved(unsaved)
+    setKeymapUnsaved(unsaved)
   );
+
+  const unsaved = keymapUnsaved || settingsUnsaved;
 
   return (
     <header className="top-0 left-0 right-0 grid grid-cols-[1fr_auto_1fr] items-center justify-between h-10 max-w-full">
       <div className="flex px-3 items-center gap-1">
-        <img src="/zmk.svg" alt="ZMK Logo" className="h-8 rounded" />
+        <img src={`${import.meta.env.BASE_URL}zmk.svg`} alt="ZMK Logo" className="h-8 rounded" />
         <p>Studio</p>
+        {onPageChange && (
+          <nav className="ml-3 flex gap-1">
+            {(["keymap", "settings"] as const).map((p) => (
+              <Button
+                key={p}
+                className={`rounded px-2 py-1 capitalize hover:bg-base-300 ${p === page ? "bg-base-300" : ""}`}
+                aria-current={p === page ? "page" : undefined}
+                onPress={() => onPageChange(p)}
+              >
+                {p}
+              </Button>
+            ))}
+          </nav>
+        )}
       </div>
       <GenericModal ref={showSettingsRef} className="max-w-[50vw]">
         <h2 className="my-2 text-lg">Restore Stock Settings</h2>

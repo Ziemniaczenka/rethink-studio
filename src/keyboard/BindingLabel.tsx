@@ -1,11 +1,15 @@
 import type { BindingDisplay } from "./binding-label-parts";
 import type { DisplayLabel } from "./key-symbols";
 
+// Sizes in rem: tailwind.config.js leaves only text-xs of the named ones. Long
+// names wrap onto a second line.
 const primaryTextSize = (text: string) => {
   const length = [...text].length;
-  if (length <= 2) return "text-lg";
-  if (length <= 4) return "text-base";
-  return "text-sm";
+  if (length <= 2) return "text-[1rem] truncate";
+  if (length <= 4) return "text-[0.8rem] truncate";
+  if (length <= 6) return "text-[0.65rem] truncate";
+  if (length <= 9) return "text-[0.5rem] line-clamp-2 text-center";
+  return "text-[0.42rem] line-clamp-2 text-center";
 };
 
 const Label = ({
@@ -28,13 +32,13 @@ const Label = ({
 
   const text = label.text ?? "";
   const sizeClass =
-    size === "primary" ? primaryTextSize(text) : "text-[0.65rem] opacity-80";
+    size === "primary" ? primaryTextSize(text) : "text-[0.65rem] truncate opacity-80";
 
   return (
     <span
       title={label.title}
       aria-label={label.title}
-      className={`${sizeClass} truncate max-w-full px-0.5 leading-none`}
+      className={`${sizeClass} max-w-full px-0.5 leading-tight`}
     >
       {text}
     </span>
@@ -43,9 +47,11 @@ const Label = ({
 
 export interface BindingLabelProps {
   display: BindingDisplay;
+  /** Modifiers that make the key do something else (a mod-morph). */
+  modifiers?: string;
 }
 
-export const BindingLabel = ({ display }: BindingLabelProps) => {
+export const BindingLabel = ({ display, modifiers }: BindingLabelProps) => {
   const { primary, secondary } = display;
 
   if (!primary) {
@@ -60,6 +66,11 @@ export const BindingLabel = ({ display }: BindingLabelProps) => {
     >
       {secondary && <Label label={secondary} size="secondary" />}
       <Label label={primary} size="primary" />
+      {modifiers && (
+        <span className="text-[0.35rem] leading-none opacity-70 text-nowrap">
+          {modifiers}
+        </span>
+      )}
     </span>
   );
 };

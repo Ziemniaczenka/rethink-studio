@@ -13,6 +13,7 @@ export type KeyPosition = PropsWithChildren<{
   header?: string;
   headerIcon?: LucideIcon;
   headerTitle?: string;
+  title?: string;
   width: number;
   height: number;
   x: number;

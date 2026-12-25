@@ -7,6 +7,11 @@ import {
 import { BehaviorBinding } from "@zmkfirmware/zmk-studio-ts-client/keymap";
 import { BehaviorParametersPicker } from "./BehaviorParametersPicker";
 import { validateValue } from "./parameters";
+import {
+  bindingTitle,
+  innerModMorphs,
+  modMorphLines,
+} from "../keyboard/mod-morph";
 
 export interface BehaviorBindingPickerProps {
   binding: BehaviorBinding;
@@ -55,8 +60,22 @@ export const BehaviorBindingPicker = ({
   );
 
   const sortedBehaviors = useMemo(
-    () => behaviors.sort((a, b) => a.displayName.localeCompare(b.displayName)),
+    () => {
+      const inner = innerModMorphs(behaviors);
+      return behaviors
+        .filter((b) => !inner.has(b.id) || b.id === behaviorId)
+        .sort((a, b) => a.displayName.localeCompare(b.displayName));
+    },
+    [behaviors, behaviorId]
+  );
+
+  const behaviorMap = useMemo(
+    () => Object.fromEntries(behaviors.map((b) => [b.id, b])),
     [behaviors]
+  );
+  const lines = modMorphLines(
+    { behaviorId, param1: param1 || 0, param2: param2 || 0 },
+    behaviorMap
   );
 
   useEffect(() => {
@@ -127,6 +146,20 @@ export const BehaviorBindingPicker = ({
           onParam1Changed={setParam1}
           onParam2Changed={setParam2}
         />
+      )}
+      {lines && (
+        <table className="self-start text-left">
+          <tbody>
+            {lines.map((l) => (
+              <tr key={l.mods}>
+                <th scope="row" className="pr-4 font-normal opacity-70">
+                  {l.mods || "Alone"}
+                </th>
+                <td>{bindingTitle(l.binding, behaviorMap, layers)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </div>
   );

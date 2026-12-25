@@ -50,10 +50,11 @@ const MOD_RALT = 0x40;
 const MOD_RGUI = 0x80;
 
 const MOD_SYMBOLS: [number, string][] = [
-  [MOD_LCTL | MOD_RCTL, "⌃"],
-  [MOD_LALT | MOD_RALT, "⌥"],
-  [MOD_LSFT | MOD_RSFT, "⇧"],
-  [MOD_LGUI | MOD_RGUI, "⌘"],
+  [MOD_LCTL | MOD_RCTL, "Ctrl+"],
+  [MOD_LALT, "Alt+"],
+  [MOD_RALT, "AltGr+"],
+  [MOD_LSFT | MOD_RSFT, "Shift+"],
+  [MOD_LGUI | MOD_RGUI, "Win+"],
 ];
 
 /** Keycap symbols for keyboard page usages, used in place of names. */
@@ -76,14 +77,14 @@ const KEYBOARD_SYMBOLS: Record<number, string> = {
   0x52: "↑",
   0x58: "↵", // Keypad Enter
   0x65: "☰", // Application / Menu
-  0xe0: "⌃",
-  0xe1: "⇧",
-  0xe2: "⌥",
-  0xe3: "⌘",
-  0xe4: "R⌃",
-  0xe5: "R⇧",
-  0xe6: "R⌥",
-  0xe7: "R⌘",
+  0xe0: "Ctrl",
+  0xe1: "Shift",
+  0xe2: "Alt",
+  0xe3: "Win",
+  0xe4: "RCtrl",
+  0xe5: "RShift",
+  0xe6: "AltGr",
+  0xe7: "RWin",
 };
 
 /** What a keyboard page usage produces with shift held (US layout). */
@@ -233,6 +234,13 @@ const VALUE_LABELS: Record<string, string | LucideIcon> = {
   "Next Effect": "Eff+",
   "Previous Effect": "Eff−",
   "Set Color": "Color",
+  // ReThink
+  Recalibrate: "Recal",
+  "Press-to-Select On/Off": "PtS",
+  "Middle Button: Scroll/Plain": "Mid btn",
+  "Report Rate Up": "Rate+",
+  "Report Rate Down": "Rate−",
+  "Show Battery Level": "Battery",
 };
 
 export const valueLabel = (name: string): string | LucideIcon =>
@@ -253,6 +261,8 @@ const CATEGORY_ABBREVIATIONS: Record<string, string> = {
   "Key Toggle": "KT",
   "Grave/Escape": "GE",
   "Output Selection": "OUT",
+  "Pointing Stick": "STICK",
+  "Status LEDs": "LED",
 };
 
 const splitWords = (name: string) =>

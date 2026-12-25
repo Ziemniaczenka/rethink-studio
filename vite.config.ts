@@ -1,9 +1,20 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { fileURLToPath } from "url";
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Relative, so the build works from any folder of a web server
+  base: "./",
+  resolve: {
+    alias: {
+      // Our copy, whose messages have the ReThink fields (see README.md)
+      "@zmkfirmware/zmk-studio-ts-client": fileURLToPath(
+        new URL("./client", import.meta.url),
+      ),
+    },
+  },
   // prevent vite from obscuring rust errors
   clearScreen: false,
   // Tauri expects a fixed port, fail if that port is not available
