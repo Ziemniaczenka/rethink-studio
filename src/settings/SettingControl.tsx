@@ -7,6 +7,7 @@ import {
   Switch,
 } from "react-aria-components";
 
+import { nameOf } from "./describe";
 import { Type, type Setting } from "./settings-rpc";
 
 export interface SettingControlProps {
@@ -62,7 +63,10 @@ const NumberControl = ({ setting, labelId, onChange }: SettingControlProps) => {
         onBlur={() => commit(Number.isNaN(draft) ? value : draft)}
         onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
       />
-      {setting.unit && <span className="opacity-70">{setting.unit}</span>}
+      {/* As wide with a name as with the unit, so nothing moves while dragging */}
+      <span className="w-16 opacity-70">
+        {nameOf(setting, draft) || setting.unit}
+      </span>
     </div>
   );
 };

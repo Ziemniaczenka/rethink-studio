@@ -31,6 +31,13 @@ export const EveryType: Story = {
             defaultValue: 100,
             value: 140,
           }),
+          setting({
+            id: 4,
+            key: "zero",
+            name: "Number with a name for 0",
+            unit: "min",
+            choices: [{ value: 0, label: "Never" }],
+          }),
           setting({ id: 1, key: "bool", name: "Switch", type: Type.BOOL }),
           setting({
             id: 2,

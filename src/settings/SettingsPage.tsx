@@ -3,18 +3,11 @@ import { Button } from "react-aria-components";
 import { RotateCcw } from "lucide-react";
 
 import { UndoRedoContext } from "../undoRedo";
+import { describe } from "./describe";
 import { SettingControl } from "./SettingControl";
-import { Type, type Group, type Setting } from "./settings-rpc";
+import { type Group, type Setting } from "./settings-rpc";
 
 type SetSetting = (id: number, value: number) => Promise<number | undefined>;
-
-const describe = (setting: Setting, value: number) => {
-  if (setting.type === Type.BOOL) {
-    return value ? "on" : "off";
-  }
-  const label = setting.choices.find((c) => c.value === value)?.label;
-  return label || [value, setting.unit].filter(Boolean).join(" ");
-};
 
 const SettingRow = ({
   setting,

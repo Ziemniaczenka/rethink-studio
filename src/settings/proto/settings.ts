@@ -177,6 +177,7 @@ export interface Setting {
   /** INT only */
   min: number;
   max: number;
+  /** CHOICE: what it can be. INT: names of some values, such as 0: "Never" */
   choices: Choice[];
   /** For the few who know what it does */
   advanced: boolean;
