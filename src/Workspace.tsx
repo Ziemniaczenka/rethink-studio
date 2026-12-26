@@ -2,12 +2,17 @@ import { useCallback, useState } from "react";
 
 import { AppFooter, type AppFooterProps } from "./AppFooter";
 import { AppHeader, type AppHeaderProps, type Page } from "./AppHeader";
+import { ConfigFileModal } from "./config-file/ConfigFileModal";
+import { useConfigFile } from "./config-file/useConfigFile";
 import Keyboard from "./keyboard/Keyboard";
 import { SettingsPage } from "./settings/SettingsPage";
 import { useSettings } from "./settings/useSettings";
 
 export type WorkspaceProps = AppFooterProps &
-  Omit<AppHeaderProps, "page" | "onPageChange" | "settingsUnsaved">;
+  Omit<
+    AppHeaderProps,
+    "page" | "onPageChange" | "settingsUnsaved" | "onExport" | "onImport"
+  >;
 
 // Everything below the modals: the keymap and, for a keyboard that has them,
 // the settings. Save and Discard are for both.
@@ -20,6 +25,7 @@ export const Workspace = ({
 }: WorkspaceProps) => {
   const settings = useSettings();
   const { save: saveSettings, discard: discardSettings } = settings;
+  const configFile = useConfigFile(settings, header.connectedDeviceLabel ?? "");
   const [chosen, setChosen] = useState<Page>("keymap");
   const page = settings.available ? chosen : "keymap";
 
@@ -46,6 +52,13 @@ export const Workspace = ({
         page={page}
         onPageChange={settings.available ? setChosen : undefined}
         settingsUnsaved={settings.unsaved}
+        onExport={configFile.exportFile}
+        onImport={configFile.importFile}
+      />
+      <ConfigFileModal
+        state={configFile.state}
+        onImport={configFile.importReviewed}
+        onClose={configFile.close}
       />
       {/* Hidden, not unmounted: Undo changes its state */}
       <div className={page === "keymap" ? "grid min-h-0 min-w-0" : "hidden"}>

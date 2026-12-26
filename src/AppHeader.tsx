@@ -26,6 +26,9 @@ export interface AppHeaderProps {
   onRedo?: () => Promise<void>;
   onResetSettings?: () => void | Promise<void>;
   onDisconnect?: () => void | Promise<void>;
+  // The keymap and settings to a file, and back
+  onExport?: () => void;
+  onImport?: () => void;
   canUndo?: boolean;
   canRedo?: boolean;
   page?: Page;
@@ -44,6 +47,8 @@ export const AppHeader = ({
   onDiscard,
   onDisconnect,
   onResetSettings,
+  onExport,
+  onImport,
   page,
   onPageChange,
   settingsUnsaved,
@@ -138,6 +143,22 @@ export const AppHeader = ({
             >
               Disconnect
             </MenuItem>
+            {onExport && (
+              <MenuItem
+                className="px-2 py-1 hover:bg-base-200"
+                onAction={onExport}
+              >
+                Export…
+              </MenuItem>
+            )}
+            {onImport && (
+              <MenuItem
+                className="px-2 py-1 hover:bg-base-200"
+                onAction={onImport}
+              >
+                Import…
+              </MenuItem>
+            )}
             <MenuItem
               className="px-2 py-1 hover:bg-base-200"
               onAction={() => setShowSettingsReset(true)}
