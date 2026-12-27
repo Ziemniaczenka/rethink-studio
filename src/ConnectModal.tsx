@@ -282,6 +282,12 @@ export const ConnectModal = ({
       {haveTransports
         ? connectOptions(transports, onTransportCreated, open)
         : noTransportsOptionsPrompt()}
+      <p className="text-sm pt-4">
+        New firmware for the keyboard:{" "}
+        <ExternalLink href="https://ziemniaczenka.github.io/rethink-zmk-config/">
+          update it
+        </ExternalLink>
+      </p>
     </GenericModal>
   );
 };

@@ -17,6 +17,15 @@ export const AppFooter = ({
         -{" "}
         <a className="hover:text-primary hover:cursor-pointer" onClick={onShowLicenseNotice}>
           License NOTICE
+        </a>{" "}
+        -{" "}
+        <a
+          className="hover:text-primary"
+          href="https://ziemniaczenka.github.io/rethink-zmk-config/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Update the firmware
         </a>
       </div>
     </div>
