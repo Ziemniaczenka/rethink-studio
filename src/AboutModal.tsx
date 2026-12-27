@@ -201,6 +201,13 @@ export const AboutModal = ({ open, onClose }: AboutModalProps) => {
       </div>
       <div>
         <p className="py-1 mr-2">
+          ReThink Studio is a modified version of ZMK Studio, not made or
+          supported by the ZMK Project, for the{" "}
+          <ExternalLink href="https://github.com/Ziemniaczenka/rethink-zmk-config">
+            ReThink keyboards
+          </ExternalLink>
+        </p>
+        <p className="py-1 mr-2">
           ZMK Studio is made possible thanks to the generous donation of time
           from our contributors, as well as the financial sponsorship from the
           following vendors:

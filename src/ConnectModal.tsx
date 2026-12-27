@@ -227,7 +227,7 @@ function noTransportsOptionsPrompt() {
   return (
     <div className="m-4 flex flex-col gap-2">
       <p>
-        Your browser is not supported. ZMK Studio uses either{" "}
+        Your browser is not supported. ReThink Studio uses either{" "}
         <ExternalLink href="https://caniuse.com/web-serial">
           Web Serial
         </ExternalLink>{" "}
@@ -239,20 +239,10 @@ function noTransportsOptionsPrompt() {
       </p>
 
       <div>
-        <p>To use ZMK Studio, either:</p>
-        <ul className="list-disc list-inside">
-          <li>
-            Use a browser that supports the above web technologies, e.g.
-            Chrome/Edge, or
-          </li>
-          <li>
-            Download our{" "}
-            <ExternalLink href="/download">
-              cross platform application
-            </ExternalLink>
-            .
-          </li>
-        </ul>
+        <p>
+          Use a browser that supports one of them, e.g. Chrome or Edge on a
+          computer.
+        </p>
       </div>
     </div>
   );
@@ -284,7 +274,11 @@ export const ConnectModal = ({
 
   return (
     <GenericModal ref={dialog} className="max-w-xl">
-      <h1 className="text-xl">Welcome to ZMK Studio</h1>
+      <h1 className="text-xl">Welcome to ReThink Studio</h1>
+      <p className="text-sm pb-2">
+        For ReThink keyboards, based on{" "}
+        <ExternalLink href="https://zmk.studio/">ZMK Studio</ExternalLink>
+      </p>
       {haveTransports
         ? connectOptions(transports, onTransportCreated, open)
         : noTransportsOptionsPrompt()}

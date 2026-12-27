@@ -12,7 +12,7 @@ export const AppFooter = ({
       <div>
         <span>&copy; 2026 - The ZMK Contributors</span> -{" "}
         <a className="hover:text-primary hover:cursor-pointer" onClick={onShowAbout}>
-          About ZMK Studio
+          About
         </a>{" "}
         -{" "}
         <a className="hover:text-primary hover:cursor-pointer" onClick={onShowLicenseNotice}>
