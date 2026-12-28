@@ -4,6 +4,8 @@ import { AppFooter, type AppFooterProps } from "./AppFooter";
 import { AppHeader, type AppHeaderProps, type Page } from "./AppHeader";
 import { ConfigFileModal } from "./config-file/ConfigFileModal";
 import { useConfigFile } from "./config-file/useConfigFile";
+import { DiagnosticsPage } from "./diagnostics/DiagnosticsPage";
+import { useDiagSubsystem } from "./diagnostics/useDiagnostics";
 import Keyboard from "./keyboard/Keyboard";
 import { SettingsPage } from "./settings/SettingsPage";
 import { useSettings } from "./settings/useSettings";
@@ -11,11 +13,16 @@ import { useSettings } from "./settings/useSettings";
 export type WorkspaceProps = AppFooterProps &
   Omit<
     AppHeaderProps,
-    "page" | "onPageChange" | "settingsUnsaved" | "onExport" | "onImport"
+    | "page"
+    | "pages"
+    | "onPageChange"
+    | "settingsUnsaved"
+    | "onExport"
+    | "onImport"
   >;
 
 // Everything below the modals: the keymap and, for a keyboard that has them,
-// the settings. Save and Discard are for both.
+// the settings and the diagnostics. Save and Discard are for the first two.
 export const Workspace = ({
   onSave,
   onDiscard,
@@ -27,7 +34,13 @@ export const Workspace = ({
   const { save: saveSettings, discard: discardSettings } = settings;
   const configFile = useConfigFile(settings, header.connectedDeviceLabel ?? "");
   const [chosen, setChosen] = useState<Page>("keymap");
-  const page = settings.available ? chosen : "keymap";
+  const diag = useDiagSubsystem();
+  const pages: Page[] = [
+    "keymap",
+    ...(settings.available ? (["settings"] as const) : []),
+    ...(diag ? (["diagnostics"] as const) : []),
+  ];
+  const page = pages.includes(chosen) ? chosen : "keymap";
 
   const save = useCallback(async () => {
     await onSave?.();
@@ -50,7 +63,8 @@ export const Workspace = ({
         onSave={save}
         onDiscard={discard}
         page={page}
-        onPageChange={settings.available ? setChosen : undefined}
+        pages={pages}
+        onPageChange={setChosen}
         settingsUnsaved={settings.unsaved}
         onExport={configFile.exportFile}
         onImport={configFile.importFile}
@@ -67,6 +81,7 @@ export const Workspace = ({
       {page === "settings" && (
         <SettingsPage groups={settings.groups} onSet={settings.set} />
       )}
+      {page === "diagnostics" && diag && <DiagnosticsPage subsystem={diag} />}
       <AppFooter
         onShowAbout={onShowAbout}
         onShowLicenseNotice={onShowLicenseNotice}

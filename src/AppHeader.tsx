@@ -16,7 +16,7 @@ import { ChevronDown, Undo2, Redo2, Save, Trash2 } from "lucide-react";
 import { Tooltip } from "./misc/Tooltip";
 import { GenericModal } from "./GenericModal";
 
-export type Page = "keymap" | "settings";
+export type Page = "keymap" | "settings" | "diagnostics";
 
 export interface AppHeaderProps {
   connectedDeviceLabel?: string;
@@ -32,7 +32,8 @@ export interface AppHeaderProps {
   canUndo?: boolean;
   canRedo?: boolean;
   page?: Page;
-  // Set if the keyboard has settings: shows the choice of page
+  // The pages this keyboard has; shows the choice if there is one
+  pages?: Page[];
   onPageChange?: (page: Page) => void;
   settingsUnsaved?: boolean;
 }
@@ -50,6 +51,7 @@ export const AppHeader = ({
   onExport,
   onImport,
   page,
+  pages = [],
   onPageChange,
   settingsUnsaved,
 }: AppHeaderProps) => {
@@ -85,9 +87,9 @@ export const AppHeader = ({
       <div className="flex px-3 items-center gap-1">
         <img src={`${import.meta.env.BASE_URL}rethink-logo.svg`} alt="ReThink" className="h-7" />
         <p>Studio</p>
-        {onPageChange && (
+        {onPageChange && pages.length > 1 && (
           <nav className="ml-3 flex gap-1">
-            {(["keymap", "settings"] as const).map((p) => (
+            {pages.map((p) => (
               <Button
                 key={p}
                 className={`rounded px-2 py-1 capitalize hover:bg-base-300 ${p === page ? "bg-base-300" : ""}`}
