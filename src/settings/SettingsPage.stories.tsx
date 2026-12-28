@@ -53,6 +53,7 @@ export const EveryType: Story = {
             id: 3,
             key: "rare",
             name: "Rarely needed",
+            warning: "What can go wrong with it.",
             advanced: true,
           }),
         ],

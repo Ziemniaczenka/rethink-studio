@@ -5,7 +5,7 @@ import {
   useId,
 } from "react";
 import { Button } from "react-aria-components";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, TriangleAlert } from "lucide-react";
 
 import { useLocalStorageState } from "../misc/useLocalStorageState";
 import { UndoRedoContext } from "../undoRedo";
@@ -30,6 +30,12 @@ const SettingRow = ({
       <div className="min-w-60 flex-1">
         <span id={labelId}>{setting.name || setting.key}</span>
         {setting.help && <p className="opacity-70">{setting.help}</p>}
+        {setting.warning && (
+          <p className="mt-1 flex items-start gap-1.5 text-amber-700 dark:text-amber-400">
+            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            {setting.warning}
+          </p>
+        )}
       </div>
       <div className="flex items-center gap-2">
         <SettingControl
