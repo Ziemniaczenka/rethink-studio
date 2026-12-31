@@ -240,8 +240,8 @@ function noTransportsOptionsPrompt() {
 
       <div>
         <p>
-          Use a browser that supports one of them, e.g. Chrome or Edge on a
-          computer.
+          Use a browser that supports one of them, e.g. an up-to-date Chrome,
+          Edge or Firefox on a computer.
         </p>
       </div>
     </div>
